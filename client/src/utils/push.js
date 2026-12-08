@@ -42,9 +42,17 @@ export async function enablePushNotifications() {
     throw new Error('Push notifications are not supported on this browser/device.');
   }
 
+  if (Notification.permission === 'denied') {
+    throw new Error(
+      'Notifications are blocked. Open Phone Settings → Apps → SplitDaily → Notifications → Allow.'
+    );
+  }
+
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') {
-    throw new Error('Notification permission was denied.');
+    throw new Error(
+      'Permission denied. Enable it in Phone Settings → Apps → SplitDaily → Notifications.'
+    );
   }
 
   const reg = await navigator.serviceWorker.ready;
